@@ -86,10 +86,12 @@ COUPONS_FILE = os.path.join(CURRENT_DIR, "coupons.json")
 NOTICES_FILE = os.path.join(CURRENT_DIR, "notices.json")
 TEAMS_DIR = os.path.join(CURRENT_DIR, "teams")
 TEMPLATES_DIR = os.path.join(CURRENT_DIR, "templates")
+if not os.path.exists(os.path.join(TEMPLATES_DIR, "login.html")) and os.path.exists(os.path.join(CURRENT_DIR, "login.html")):
+    TEMPLATES_DIR = CURRENT_DIR  # HTML files live in the repo root
 ASSETS_DIR = os.path.join(CURRENT_DIR, "assets")
 
 os.makedirs(TEAMS_DIR, exist_ok=True)
-os.makedirs(TEMPLATES_DIR, exist_ok=True)
+os.makedirs(TEMPLATES_DIR, exist_ok=True) if TEMPLATES_DIR != CURRENT_DIR else None
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
